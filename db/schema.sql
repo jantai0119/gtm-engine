@@ -204,3 +204,15 @@ create index on opportunities (company_id, track);
 create index on signals (company_id, detected_at desc);
 create index on company_scores (company_id, scored_at desc);
 create index on application_fields (opportunity_id, status);
+
+-- ---------------------------------------------------------------------------
+-- Row level security: on for every table. No policies yet, so the public
+-- (anon) API can read nothing; server-side automations use the service role.
+-- ---------------------------------------------------------------------------
+do $$
+declare t text;
+begin
+  for t in select tablename from pg_tables where schemaname = 'public' loop
+    execute format('alter table public.%I enable row level security', t);
+  end loop;
+end $$;
