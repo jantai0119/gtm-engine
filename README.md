@@ -42,3 +42,7 @@ data/                  Seed data (answer bank, title lookup)
 | 4. Outreach | Tiered sequences, reply classifier, A/B angles | Outreach runs from the CRM with replies logged |
 | 5. Apply | Answer bank, question matching, platform adapters, Blocked queue | Applications autofilled with completion metrics |
 | 6. After contact + dashboard | Transcript auto-tagging, pre-call briefs, follow-ups, dashboard, recalibration | Feedback loop closed |
+
+## Integrations
+
+How each outside service (Supabase, Notion, Figma, planned APIs) is wired up, with limits and gotchas: [docs/integrations.md](docs/integrations.md).
