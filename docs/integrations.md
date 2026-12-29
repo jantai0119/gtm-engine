@@ -61,9 +61,10 @@ code (service role) reads or writes. Add policies when a front end needs direct 
 | Function | What it does | Needs | Trigger |
 |---|---|---|---|
 | `notion-sync` | Copies every Applications page, untouched, into `raw_notion_applications` (upsert on page id) | `NOTION_TOKEN` | Manual, via `pg_net` from SQL |
+| `add-role` | Intake for scouts: validates, dedupes and saves roles via `ingest_role()`; logs to `intake_events`. JWT off; auth is header `x-intake-key` | `INTAKE_KEY` | Grok scout tasks (POST, `?dry_run=1` to test) |
 
 Code: `supabase/functions/<name>/index.ts`. The repo copy is the master; redeploy from it.
-JWT verification is on: callers send the anon key as `Authorization: Bearer <anon>`.
+`notion-sync` has JWT verification on (callers send the anon key as `Authorization: Bearer <anon>`). `add-role` has it off and checks its own `x-intake-key` instead, so scouts never need a Supabase key.
 
 ## Data flow (ELT)
 
