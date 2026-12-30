@@ -19,7 +19,7 @@ scouts  ──►  Supabase (via add-role)  ──►  tracker screen  ──►
 | Scout writes | Grok writes rows into Notion | Grok POSTs to `add-role` endpoint | **Built**. Parallel run: Grok writes to both |
 | Job-board checking | Grok's `sweep.py` on Grok's machine, unversioned | Scripts in this repo, scheduled, with coverage metrics | Scripts being moved into `scouts/grok/` |
 | Rules | Spread over Notion, 2 prompts, bot description, Grok notes | `docs/scout-rules.md` | **Done**. Prompts to point here |
-| Review screen | Notion table views | Tracker web app on Supabase, Jan-only login | Next |
+| Review screen | Notion table views | Tracker web app (`web/`) on Vercel, Jan-only login | **Built**, awaiting first deploy |
 | Application bot | Reads approved rows from Notion | Reads from Supabase | After tracker screen |
 | Enrichment + scoring | Grok's judgement in prompt | Script + model, with evals and cost per role | Later |
 

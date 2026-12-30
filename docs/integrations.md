@@ -77,6 +77,20 @@ Notion API --notion-sync--> raw_notion_applications (jsonb, untouched)
 Re-run order after new Notion data: call `notion-sync` → read `db/transform/dry_run.sql`
 → run `002_load_core.sql`. All steps are idempotent.
 
+## Vercel (tracker hosting)
+
+| | |
+|---|---|
+| Purpose | Hosts the tracker web app (`web/`, Next.js 16) |
+| Deploys | Automatically from GitHub `main` (Vercel Git integration); project root directory `web` |
+| Env vars | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (both public by design) |
+| Auth | Supabase magic-link login; RLS lets only emails in `app_users` read or update roles |
+
+**Gotchas**
+- The cloud workspace can't reach Vercel's API, so the CLI can't deploy from here. Deploys go through GitHub.
+- Supabase Auth must list the Vercel URL under Authentication → URL Configuration (Site URL and
+  Redirect URLs, e.g. `https://<app>.vercel.app/auth/callback`), or login links fail.
+
 ## Figma
 
 | | |
