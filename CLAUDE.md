@@ -37,7 +37,7 @@ calls. Jan is learning as he builds: explain what you change in plain words, bri
 - Every automated action is logged so coverage, error rate and cost can be measured.
 
 ## Current focus (Dec 31, 2026)
-1. Tracker v1 deployed and Jan logged in (Supabase Auth URL config must include the Vercel URL)
+1. ~~Tracker v1 deployed~~ Done Dec 31, 2026: live on Vercel, Jan logged in, sign-ups off
 2. Board checker in the repo: company + ATS registry table, scheduled poll of Greenhouse/Ashby/Lever/Workday
    feeds, diff against last run, new roles into `ingest_role()`, coverage metrics per run
 3. Scoring step: rules + model, versioned prompt, labelled eval set, cost per role
