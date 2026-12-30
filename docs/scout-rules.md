@@ -57,15 +57,23 @@ Resume version: `master_v4` for GTM / ops / strategy / client solutions; `se_tem
 Dedupe by ATS job ID / canonical URL before logging (the intake endpoint also rejects duplicates).
 Never invent jobs, post dates, reqs or essays. Say `first_seen_by_Scout` when the publish date is unknown.
 
-## Submission (2026-12-30: two-tier, details pending)
+## Submission (2026-12-30: two-tier, decided)
 
-Jan's rule: lower-value but still useful roles are auto-submitted by the application bot;
-roles Jan cares about, or with essays he wants to write, are filled for review and Jan submits.
-Forms that need an essay, a cover letter or a guessed answer always stop for Jan.
+**Jan submits** (bot fills the form, takes screenshots, sets `filled_to_review`, Jan reviews and submits) when ANY holds:
+- company is dream-tier, or the row is marked high priority
+- the form has an essay or a cover letter
+- Jan has flagged the role
 
-Open question: how a role is sorted into the auto tier (see the proposal in chat, Dec 30, 2026).
-Until decided, the existing auto rule stands: Fit=strong, live on the employer's own ATS,
-term Summer 2027, no explicit sponsorship / CPT-OPT / citizenship wall, under caps, not a duplicate.
+**Auto-submit** (application bot fills and submits) when ALL hold:
+- Fit is strong or good
+- live on the employer's own careers/ATS page
+- term is Summer 2027 (not unknown, not another term)
+- no explicit sponsorship wall, no "no CPT/OPT", no U.S.-person/ITAR/citizenship requirement
+- under the per-company cap (existing rows included) and any employer cap
+- not a duplicate of a row already applied, applying or closed
+- none of the "Jan submits" conditions above
+
+Always stop for Jan, in either tier: a question with no approved answer (never guess), and any CAPTCHA or bot check.
 
 ## Sources
 
