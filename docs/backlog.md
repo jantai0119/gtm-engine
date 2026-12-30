@@ -16,3 +16,6 @@ Agreed ideas not started yet. Newest at the bottom.
 - **Tracker v1 scope** (2026-12-30): new roles to triage; backlog of unsubmitted roles sorted by
   deadline (636 scouted at migration); role detail with posting link; home stats: submitted
   count, upcoming deadlines, roles waiting on Jan.
+- **Company info finder** (2026-12-30). A bot that gathers info on each company (funding, headcount,
+  what they sell, recent news, visa sponsorship history, contacts) and shows it on the company page
+  in the tracker. This is the enrichment stage. After tracker v1.
