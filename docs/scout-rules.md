@@ -75,6 +75,12 @@ Never invent jobs, post dates, reqs or essays. Say `first_seen_by_Scout` when th
 
 Always stop for Jan, in either tier: a question with no approved answer (never guess), and any CAPTCHA or bot check.
 
+### Once the tracker screen is live
+
+Jan triages every new role with one of three decisions: **Skip**, **Auto** (bot fills and submits),
+or **Do it properly** (Jan writes essays and submits, then outreach). The rules above become the
+scout's *suggested* decision, shown pre-selected; Jan confirms. Until then, the rules above run as is.
+
 ## Sources
 
 1. Employer ATS feeds by script (Greenhouse, Ashby, Lever, SmartRecruiters, Workday): the main source
