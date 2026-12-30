@@ -46,3 +46,9 @@ data/                  Seed data (answer bank, title lookup)
 ## Integrations
 
 How each outside service (Supabase, Notion, Figma, planned APIs) is wired up, with limits and gotchas: [docs/integrations.md](docs/integrations.md).
+
+## Start here
+
+- [docs/system-overview.md](docs/system-overview.md): what runs today, what is being built, status of each piece
+- [docs/scout-rules.md](docs/scout-rules.md): the single source of truth for what scouts look for
+- [scouts/grok/](scouts/grok/): Grok scout setup snapshot and (soon) its scripts
