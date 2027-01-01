@@ -19,3 +19,8 @@ Tested on Truist, Enterprise (blocked), Planet (ITAR, blocked), SHRM "we do not 
 612 results, $1.22 (~$0.002 each). 136 passed (22%), 40 blocked, rest failed on title/location or term.
 Yield per keyword: GTM 36/82, partnerships 16/55, revenue ops 14/28, strategy & ops 10/30 ... founders associate 0/20,
 TPM 1/50, forward deployed 1/29. Passing set is still noisy (warehouse ops, insurance sales): scoring handles precision.
+
+## Filter tightened (Jan 2, 2027)
+Generic words (sales, operations, business, analyst, account, customer, growth) now only count in pairs
+(e.g. "sales operations", "business analyst"); more non-US locations excluded. LinkedIn run 1 passes went
+136 → 33 (+12 blocked). Scanner passes ~560. Remaining precision is the scoring step's job.
