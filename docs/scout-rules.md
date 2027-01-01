@@ -81,10 +81,19 @@ Jan triages every new role with one of three decisions: **Skip**, **Auto** (bot 
 or **Do it properly** (Jan writes essays and submits, then outreach). The rules above become the
 scout's *suggested* decision, shown pre-selected; Jan confirms. Until then, the rules above run as is.
 
+## Pipeline (plan B, decided Jan 2, 2027)
+
+Every source writes raw postings into `postings`. SQL filters mark each pass/fail with a reason.
+Every posting that passes goes to the tracker, scored (fit, why fit, suggested action). The score
+sorts and labels; it does not hide. Exception: hard blocks (explicit no sponsorship now or in the
+future, no CPT/OPT, citizenship/ITAR) are set to `skipped` automatically with the reason kept.
+Jan's triage decisions are the labels used to evaluate the scorer.
+
 ## Sources
 
 1. Employer ATS feeds by script (Greenhouse, Ashby, Lever, SmartRecruiters, Workday): the main source
-2. LinkedIn job alert emails in Gmail, resolved to the employer's ATS URL
+2. LinkedIn job search via Apify (logged out, daily, one search URL per target title); not Jan's account
+2b. LinkedIn job alert emails in Gmail, resolved to the employer's ATS URL
 3. YC Work at a Startup public job pages
 4. Handshake, while logged in
 5. Agent search for new companies and the long tail of custom career sites

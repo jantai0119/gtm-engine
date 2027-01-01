@@ -21,7 +21,8 @@ calls. Jan is learning as he builds: explain what you change in plain words, bri
 - Supabase project `gtm-engine`, ref `lfvmixjamalglckpivab`, us-east-1. Postgres + Edge Functions (Deno/TypeScript)
 - Vercel deploys `web/` from GitHub `main`
 - Key tables: `companies`, `opportunities` (track `posted_role`, stage must exist in `track_stages`),
-  `company_name_map`, `company_key_overrides`, `intake_events`, `app_users`
+  `company_name_map`, `company_key_overrides`, `intake_events`, `app_users`, `job_boards`, `postings`
+  (all candidates from every source), `board_runs`, `ingest_runs`, `role_filters`
 - Company matching: `company_key()` + `company_key_overrides`. Intake: `ingest_role()`.
 
 ## Rules (non-negotiable)
@@ -32,15 +33,18 @@ calls. Jan is learning as he builds: explain what you change in plain words, bri
 - **Writes get a dry run first** (`?dry_run=1` on intake; read-only SELECT checks before bulk SQL). Bulk changes are idempotent.
 - **Schema changes are migrations**, and the SQL is also saved in the repo.
 - **Never auto-submit an application without passing `docs/scout-rules.md` checks.** Never guess an answer
-  to an eligibility question. Never solve CAPTCHAs. No LinkedIn scraping or automation.
+  to an eligibility question. Never solve CAPTCHAs. No automation on Jan's LinkedIn account; LinkedIn data comes only from a logged-out third-party provider (Apify).
 - Rules first, AI second: if a check can be code (dates, caps, sponsorship wording, dedupe), make it code.
 - Every automated action is logged so coverage, error rate and cost can be measured.
 
 ## Current focus (Dec 31, 2026)
 1. ~~Tracker v1 deployed~~ Done Dec 31, 2026: live on Vercel, Jan logged in, sign-ups off
-2. Board checker in the repo: company + ATS registry table, scheduled poll of Greenhouse/Ashby/Lever/Workday
-   feeds, diff against last run, new roles into `ingest_role()`, coverage metrics per run
-3. Scoring step: rules + model, versioned prompt, labelled eval set, cost per role
+2. ~~Board checker~~ Live Jan 1, 2027: 5,434 boards, every 5 min, results in `postings`
+2b. LinkedIn via Apify (pull model): daily Apify task → pg_cron → `linkedin-ingest` → `postings`
+2c. Discovery: YC directory + VC portfolio boards (Getro/Consider) → new rows in `job_boards`
+3. Scoring (plan B): every posting that passes the SQL filters goes to the tracker with fit / why_fit /
+   suggested_action; hard blocks (explicit no-sponsorship, no CPT/OPT, citizenship/ITAR) auto-`skipped` with reason;
+   tracker sorts by score, model-skips collapsed. Jan's triage clicks = eval labels.
 4. Move the application bot to read approvals from Supabase, then stop Notion writes
 
 ## Conventions
